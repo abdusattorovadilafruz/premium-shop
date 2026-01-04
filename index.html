@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Do‘kon</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h2>🛍️ Premium Shop</h2>
+    <button class="hamburger" onclick="document.querySelector('nav').classList.toggle('active')">☰</button>
+    <nav>
+        <a href="index.html">Bosh sahifa</a>
+        <a href="cart.html">Savatcha (0)</a>
+        <a href="admin.html">Admin</a>
+        <a href="favorites.html">Sevimlilar (0) ❤️</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Online xarid – oson va qulay</h1>
+    <p>Istagan mahsulotingizni uyga yetkazib beramiz</p>
+    <button onclick="document.getElementById('shop').scrollIntoView({behavior: 'smooth'})">
+        Mahsulotlarni ko‘rish
+    </button>
+</section>
+
+<section class="products">
+    <h2>Mahsulotlar</h2>
+    <div class="categories">
+    <button onclick="filterCategory('Hammasi')" class="active">
+        <span class="icon">🌟</span>
+        <span class="label">Hammasi</span>
+    </button>
+    <button onclick="filterCategory('Mevalar')">
+        <span class="icon">🍎</span>
+        <span class="label">Mevalar</span>
+    </button>
+    <button onclick="filterCategory('Telefonlar')">
+        <span class="icon">📱</span>
+        <span class="label">Telefonlar</span>
+    </button>
+    <button onclick="filterCategory('Aksessuarlar')">
+        <span class="icon">🎧</span>
+        <span class="label">Aksessuarlar</span>
+    </button>
+    <button onclick="filterCategory('Kiyim-kechak')">
+        <span class="icon">👕</span>
+        <span class="label">Kiyim-kechak</span>
+    </button>
+    <button onclick="filterCategory('Uy-ro‘zg‘or')">
+        <span class="icon">🏡</span>
+        <span class="label">Uy-ro‘zg‘or</span>
+    </button>
+</div>
+    <input type="text" id="search" placeholder="Mahsulot qidirish..." oninput="searchProducts()" style="max-width:500px; margin:0 auto 40px; display:block; padding:16px; border-radius:50px; border:2px solid #ffd8e4; text-align:center;">
+    <div class="product-list" id="shop"></div>
+</section>
+<div class="dark-toggle" onclick="toggleDarkMode()">
+    <span>🌙</span>
+</div>
+
+<script>
+function toggleDarkMode() {
+    document.body.classList.toggle('dark');
+    const icon = document.querySelector('.dark-toggle span');
+    icon.textContent = document.body.classList.contains('dark') ? '☀️' : '🌙';
+    localStorage.setItem('darkMode', document.body.classList.contains('dark'));
+}
+
+// Sahifa yuklanganda dark mode ni tiklash
+if (localStorage.getItem('darkMode') === 'true') {
+    document.body.classList.add('dark');
+    document.querySelector('.dark-toggle span').textContent = '☀️';
+}
+</script>
+
+<footer>
+    © 2026 Premium Do‘kon. Barcha huquqlar himoyalangan.
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
